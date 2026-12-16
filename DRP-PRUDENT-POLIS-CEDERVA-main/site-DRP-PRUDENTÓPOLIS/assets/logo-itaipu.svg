@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Marca provisória Itaipu">
+  <rect width="80" height="80" rx="16" fill="#e8f3ee"/>
+  <path d="M14 51c9-2 15-7 20-15 7 10 17 13 32 11-8 14-20 21-34 18-8-2-14-7-18-14Z" fill="#2c9b78"/>
+  <path d="M18 39c7 1 12 4 17 10m-8-21c7 4 12 9 17 16m3-27c4 10 7 19 8 29" fill="none" stroke="#f3c84b" stroke-linecap="round" stroke-width="5"/>
+</svg>
