@@ -20,6 +20,8 @@ frame.addEventListener('load', async () => {
     const doc = frame.contentDocument;
     for (let attempt = 0; attempt < 100 && doc.querySelectorAll('.territory-marker').length < 2; attempt++) await wait(100);
     assert(win.L && doc.querySelectorAll('.territory-marker').length === 2, 'Leaflet e dois marcadores carregados');
+    assert(doc.querySelector('.leaflet-control-scale') && doc.querySelector('.leaflet-control-scale-line'), 'Escala métrica dinâmica do Leaflet visível');
+    assert(/\d/.test(doc.querySelector('.leaflet-control-scale-line').textContent), 'Escala exibe valor métrico');
     assert(doc.querySelectorAll('#territory-map path.leaflet-interactive').length === 2, 'Dois polígonos renderizados');
     assert(doc.querySelector('#map-disclaimer').textContent.includes('Não representam limites oficiais'), 'Aviso de áreas ilustrativas visível');
 
@@ -49,9 +51,38 @@ frame.addEventListener('load', async () => {
     doc.querySelector('[data-territory="palmital"]').click();
     assert(doc.getElementById('community-name').textContent === 'Palmital', 'Seleção e mapa continuam disponíveis sem geolocalização');
 
-    frame.style.width = '390px';
-    await wait(200);
-    assert(doc.documentElement.scrollWidth <= 390 && doc.getElementById('territory-map').getBoundingClientRect().width > 300, 'Layout responsivo sem rolagem horizontal');
+    const measureButton = doc.getElementById('measure-toggle');
+    measureButton.click();
+    assert(measureButton.getAttribute('aria-pressed') === 'true', 'Modo de medição ativado');
+    const map = win.L.DomUtil.get('territory-map');
+    assert(map.classList.contains('is-measuring') && win.getComputedStyle(doc.querySelector('#territory-map path.leaflet-interactive')).pointerEvents === 'none', 'Polígonos e marcadores liberam cliques para medir');
+    const dispatchMapClick = (x, y) => map.dispatchEvent(new win.MouseEvent('click', { bubbles:true, cancelable:true, view:win, button:0, clientX:x, clientY:y }));
+    const box = map.getBoundingClientRect();
+    dispatchMapClick(box.left + box.width * .42, box.top + box.height * .44);
+    dispatchMapClick(box.left + box.width * .57, box.top + box.height * .56);
+    assert(doc.querySelectorAll('#measurement-segments li').length === 1, 'Medição atualiza o trecho após dois pontos');
+    assert(doc.getElementById('measurement-total').textContent !== '0 m', 'Distância total calculada geodesicamente');
+    dispatchMapClick(box.left + box.width * .62, box.top + box.height * .48);
+    assert(doc.querySelectorAll('#measurement-segments li').length === 2, 'Novo ponto adiciona segundo segmento');
+    doc.getElementById('measure-finish').click();
+    assert(measureButton.getAttribute('aria-pressed') === 'false' && !doc.getElementById('measurement-panel').hidden, 'Finalização encerra a captura e preserva a medição');
+    doc.getElementById('measure-clear').click();
+    assert(doc.querySelectorAll('#measurement-segments li').length === 0 && doc.getElementById('measurement-total').textContent === '0 m', 'Limpeza reinicia a medição');
+    doc.getElementById('measure-exit').click();
+    assert(doc.getElementById('measurement-panel').hidden && !map.classList.contains('is-measuring'), 'Saída fecha e limpa o modo de medição');
+    doc.querySelector('.nav-toggle').click();
+    assert(doc.querySelector('.nav-toggle').getAttribute('aria-expanded') === 'true' && doc.getElementById('primary-navigation').classList.contains('is-open'), 'Menu mobile abre');
+    doc.querySelector('#primary-navigation a').click();
+    assert(doc.querySelector('.nav-toggle').getAttribute('aria-expanded') === 'false', 'Menu mobile fecha após navegação');
+    assert([...doc.querySelectorAll('.logo-image')].every((logo) => logo.complete && logo.naturalWidth > 0 && logo.getBoundingClientRect().width > 0), 'Logos preservam proporção e carregam');
+
+    for (const width of [320, 390, 768, 1366]) {
+      frame.style.width = `${width}px`;
+      await wait(250);
+      const overflowing = [...doc.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1).slice(0, 8).map((element) => `${element.tagName}.${typeof element.className === 'string' ? element.className.replace(/\s+/g, '.') : ''}:${Math.round(element.getBoundingClientRect().right)}`).join(',');
+      assert(doc.documentElement.scrollWidth <= width && doc.getElementById('territory-map').getBoundingClientRect().width > Math.min(300, width - 80), `Layout sem rolagem horizontal em ${width}px (${doc.documentElement.scrollWidth}px; ${overflowing})`);
+      assert(doc.querySelector('.leaflet-control-scale').getBoundingClientRect().width > 0, `Escala presente em ${width}px`);
+    }
     assert(checks.every((check) => check.startsWith('PASS')), 'Todos os testes concluídos');
   } catch (error) {
     results.textContent += `\nERROR ${error.message}`;

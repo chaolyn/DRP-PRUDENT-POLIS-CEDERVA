@@ -6,6 +6,12 @@
   const locationStatus = document.getElementById('location-status');
   const distancePanel = document.getElementById('distance-panel');
   const routeLink = document.getElementById('community-route');
+  const measureToggle = document.getElementById('measure-toggle');
+  const measurementPanel = document.getElementById('measurement-panel');
+  const measurementStatus = document.getElementById('measurement-status');
+  const measurementSegments = document.getElementById('measurement-segments');
+  const measurementTotal = document.getElementById('measurement-total');
+  const measureFinish = document.getElementById('measure-finish');
 
   const communities = {
     papanduva: {
@@ -34,6 +40,7 @@
     minZoom: 4,
     maxZoom: 18
   });
+  L.control.scale({ position: 'bottomleft', metric: true, imperial: false, maxWidth: 130 }).addTo(map);
   const tileLayer = L.tileLayer(tileLayerUrl, {
     attribution: tileAttribution,
     maxZoom: 19,
@@ -45,6 +52,10 @@
   let selectedCommunityId = 'papanduva';
   let visitorLocation = null;
   let visitorLayers = null;
+  let measuring = false;
+  let measurementPoints = [];
+  let measurementLine = null;
+  let measurementMarkers = L.layerGroup().addTo(map);
 
   tileLayer.once('tileload', () => {
     if (mapStatus) mapStatus.textContent = '';
@@ -101,6 +112,93 @@
     }).format(km);
     return km < 0.1 ? 'menos de 0,1 km' : `${value} km`;
   }
+
+  function formatMeasuredDistance(meters) {
+    if (meters < 1000) {
+      return `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: meters < 100 ? 1 : 0 }).format(meters)} m`;
+    }
+    return `${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(meters / 1000)} km`;
+  }
+
+  function updateMeasurementDisplay() {
+    const segments = measurementPoints.slice(1).map((point, index) =>
+      measurementPoints[index].distanceTo(point)
+    );
+    const total = segments.reduce((sum, value) => sum + value, 0);
+    measurementSegments.replaceChildren(...segments.map((distance, index) => {
+      const item = document.createElement('li');
+      item.textContent = `Trecho ${index + 1}: ${formatMeasuredDistance(distance)}`;
+      return item;
+    }));
+    measurementTotal.textContent = formatMeasuredDistance(total);
+    measurementStatus.textContent = measurementPoints.length < 2
+      ? 'Toque ou clique no mapa para adicionar pelo menos dois pontos.'
+      : `${measurementPoints.length} pontos selecionados.`;
+    measureFinish.disabled = measurementPoints.length < 2 || !measuring;
+  }
+
+  function clearMeasurement() {
+    measurementPoints = [];
+    measurementMarkers.clearLayers();
+    if (measurementLine) map.removeLayer(measurementLine);
+    measurementLine = null;
+    updateMeasurementDisplay();
+  }
+
+  function setMeasuring(active) {
+    measuring = active;
+    mapElement.classList.toggle('is-measuring', active);
+    measureToggle.setAttribute('aria-pressed', String(active));
+    measureToggle.textContent = active ? 'Medindo…' : (measurementPoints.length ? 'Continuar medição' : 'Medir distância');
+    measurementPanel.hidden = !active && measurementPoints.length === 0;
+    updateMeasurementDisplay();
+  }
+
+  map.on('click', (event) => {
+    if (!measuring) return;
+    const point = event.latlng;
+    measurementPoints.push(point);
+    measurementMarkers.addLayer(L.circleMarker(point, {
+      radius: 6, color: '#fffaf7', weight: 2, fillColor: '#30243f', fillOpacity: 1,
+      interactive: false
+    }));
+    if (measurementLine) measurementLine.setLatLngs(measurementPoints);
+    else measurementLine = L.polyline(measurementPoints, {
+      color: '#30243f', weight: 4, opacity: 0.9, dashArray: '8 6',
+      interactive: false
+    }).addTo(map);
+    updateMeasurementDisplay();
+  });
+
+  measureToggle.addEventListener('click', () => {
+    if (measuring) return;
+    if (!measurementPoints.length) clearMeasurement();
+    setMeasuring(true);
+  });
+  measureFinish.addEventListener('click', () => setMeasuring(false));
+  document.getElementById('measure-clear').addEventListener('click', () => {
+    clearMeasurement();
+    setMeasuring(true);
+  });
+  document.getElementById('measure-exit').addEventListener('click', () => {
+    setMeasuring(false);
+    clearMeasurement();
+    setMeasuring(false);
+  });
+
+  const navToggle = document.querySelector('.nav-toggle');
+  const primaryNavigation = document.getElementById('primary-navigation');
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    navToggle.setAttribute('aria-label', expanded ? 'Abrir navegação' : 'Fechar navegação');
+    primaryNavigation.classList.toggle('is-open', !expanded);
+  });
+  primaryNavigation.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Abrir navegação');
+    primaryNavigation.classList.remove('is-open');
+  }));
 
   function distanceInKm(from, to) {
     const radians = (degrees) => degrees * Math.PI / 180;

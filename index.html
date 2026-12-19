@@ -17,7 +17,8 @@
       <span class="brand-mark" aria-hidden="true">AT<span>+</span></span>
       <span class="brand-name">Água, terra <i>&amp;</i> futuro</span>
     </a>
-    <nav aria-label="Navegação principal">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir navegação"><span aria-hidden="true">☰</span></button>
+    <nav id="primary-navigation" aria-label="Navegação principal">
       <a href="#plano">O plano</a>
       <a href="#caminho">Etapas</a>
       <a href="#territorio">Território</a>
@@ -140,6 +141,20 @@
         <div class="map-heading"><span class="map-eyebrow">PAPANDUVA DE BAIXO · PALMITAL</span><span>MAPA INTERATIVO</span></div>
         <div class="territory-map-shell">
           <div id="territory-map" class="territory-map" role="region" aria-label="Mapa interativo com as áreas ilustrativas de Papanduva de Baixo e Palmital" aria-describedby="map-disclaimer"></div>
+          <div class="measurement-tools" aria-label="Ferramenta de medição">
+            <button id="measure-toggle" type="button" aria-pressed="false">Medir distância</button>
+            <div id="measurement-panel" class="measurement-panel" hidden aria-live="polite">
+              <p id="measurement-status">Toque ou clique no mapa para adicionar pontos.</p>
+              <ol id="measurement-segments"></ol>
+              <p class="measurement-total">Total: <strong id="measurement-total">0 m</strong></p>
+              <div class="measurement-actions">
+                <button id="measure-finish" type="button" disabled>Finalizar</button>
+                <button id="measure-clear" type="button">Limpar</button>
+                <button id="measure-exit" type="button">Sair</button>
+              </div>
+              <small>Distância em linha reta pelos segmentos desenhados; não calcula trajetos por estradas.</small>
+            </div>
+          </div>
           <p id="map-status" class="map-status" role="status" aria-live="polite">Carregando o mapa…</p>
           <div class="territory-legend" aria-label="Legenda do mapa">
             <span><i class="legend-swatch legend-swatch--papanduva"></i>Papanduva de Baixo</span>
