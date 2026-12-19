@@ -1,0 +1,82 @@
+{
+  "type": "FeatureCollection",
+  "name": "Áreas ilustrativas da DRP",
+  "metadata": {
+    "status": "ilustrativo",
+    "note": "Os polígonos são representações esquemáticas para visualização. Não são limites oficiais nem levantamentos cartográficos. Ajustar somente com dados geográficos validados pelas comunidades."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "papanduva",
+        "name": "Papanduva de Baixo",
+        "kind": "area-ilustrativa",
+        "description": "Área ilustrativa aproximada de Papanduva de Baixo. O contorno não representa limites oficiais.",
+        "summary": "Localidade participante da DRP. Informações complementares poderão ser adicionadas quando forem validadas junto à comunidade."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-50.89080, -25.26700],
+          [-50.88020, -25.25300],
+          [-50.86080, -25.25550],
+          [-50.84850, -25.26820],
+          [-50.85200, -25.28580],
+          [-50.86850, -25.29310],
+          [-50.88690, -25.28720],
+          [-50.89080, -25.26700]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "palmital",
+        "name": "Palmital",
+        "kind": "area-ilustrativa",
+        "description": "Área ilustrativa aproximada de Palmital. O contorno não representa limites oficiais.",
+        "summary": "Localidade participante da DRP. Informações complementares poderão ser adicionadas quando forem validadas junto à comunidade."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-50.97200, -25.37600],
+          [-50.96100, -25.36320],
+          [-50.94000, -25.36700],
+          [-50.92970, -25.38020],
+          [-50.93400, -25.39670],
+          [-50.95100, -25.40470],
+          [-50.96840, -25.39760],
+          [-50.97200, -25.37600]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "papanduva",
+        "name": "Papanduva de Baixo",
+        "kind": "ponto-referencia",
+        "description": "Ponto de referência aproximado fornecido para esta localidade."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-50.8699, -25.2753]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "palmital",
+        "name": "Palmital",
+        "kind": "ponto-referencia",
+        "description": "Ponto de referência aproximado fornecido para esta localidade."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-50.95174, -25.38335]
+      }
+    }
+  ]
+}

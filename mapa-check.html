@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Verificação local do mapa da DRP</title>
+<pre id="results">Verificação em andamento…</pre>
+<iframe id="site" src="/index.html" style="width:100%;height:900px;border:0"></iframe>
+<script>
+const results = document.getElementById('results');
+const checks = [];
+const assert = (condition, label) => {
+  checks.push(`${condition ? 'PASS' : 'FAIL'} ${label}`);
+  results.textContent = checks.join('\n');
+  if (!condition) throw new Error(label);
+};
+const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+const frame = document.getElementById('site');
+frame.addEventListener('load', async () => {
+  try {
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    for (let attempt = 0; attempt < 100 && doc.querySelectorAll('.territory-marker').length < 2; attempt++) await wait(100);
+    assert(win.L && doc.querySelectorAll('.territory-marker').length === 2, 'Leaflet e dois marcadores carregados');
+    assert(doc.querySelectorAll('#territory-map path.leaflet-interactive').length === 2, 'Dois polígonos renderizados');
+    assert(doc.querySelector('#map-disclaimer').textContent.includes('Não representam limites oficiais'), 'Aviso de áreas ilustrativas visível');
+
+    // A área selecionada é trazida para frente pelo Leaflet; Palmital fica primeiro no DOM.
+    const palmitalArea = doc.querySelectorAll('#territory-map path.leaflet-interactive')[0];
+    const areaBox = palmitalArea.getBoundingClientRect();
+    palmitalArea.dispatchEvent(new win.MouseEvent('click', { bubbles:true, cancelable:true, view:win, button:0, clientX:areaBox.x + areaBox.width / 2, clientY:areaBox.y + areaBox.height / 2 }));
+    assert(doc.getElementById('community-name').textContent === 'Palmital', 'Clique no polígono seleciona Palmital');
+
+    doc.querySelector('[data-territory="papanduva"]').click();
+    assert(doc.getElementById('community-name').textContent === 'Papanduva de Baixo', 'Seletor aproxima Papanduva de Baixo');
+    assert(doc.getElementById('community-route').href.includes('-25.2753'), 'Rota usa a coordenada correta de Papanduva de Baixo');
+    doc.querySelectorAll('.territory-marker')[1].click();
+    assert(doc.getElementById('community-name').textContent === 'Palmital', 'Clique no marcador seleciona Palmital');
+    assert(doc.getElementById('community-route').href.includes('-25.38335'), 'Rota usa a coordenada correta de Palmital');
+
+    Object.defineProperty(win.navigator, 'geolocation', { configurable:true, value:{ getCurrentPosition(success) { success({ coords:{ latitude:-25.2753, longitude:-50.8699, accuracy:20 } }); } } });
+    doc.getElementById('locate-me').click();
+    assert(!doc.getElementById('distance-panel').hidden, 'Geolocalização autorizada mostra distâncias');
+    assert(doc.getElementById('distance-papanduva').textContent.includes('menos de 0,1 km'), 'Distância ao ponto usado como origem fica próxima de zero');
+    assert(doc.getElementById('distance-palmital').textContent !== '—', 'Distância até Palmital calculada');
+    assert(doc.getElementById('community-route').href.includes('origin='), 'Rota inclui a origem após geolocalização');
+
+    Object.defineProperty(win.navigator, 'geolocation', { configurable:true, value:{ getCurrentPosition(success, error) { error({ code:1, PERMISSION_DENIED:1 }); } } });
+    doc.getElementById('locate-me').click();
+    assert(doc.getElementById('location-status').textContent.includes('não foi autorizada'), 'Negativa mostra mensagem amigável');
+    doc.querySelector('[data-territory="palmital"]').click();
+    assert(doc.getElementById('community-name').textContent === 'Palmital', 'Seleção e mapa continuam disponíveis sem geolocalização');
+
+    frame.style.width = '390px';
+    await wait(200);
+    assert(doc.documentElement.scrollWidth <= 390 && doc.getElementById('territory-map').getBoundingClientRect().width > 300, 'Layout responsivo sem rolagem horizontal');
+    assert(checks.every((check) => check.startsWith('PASS')), 'Todos os testes concluídos');
+  } catch (error) {
+    results.textContent += `\nERROR ${error.message}`;
+  }
+});
+</script>
+</html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183b32">
-  <meta name="description" content="Plano de ação comunitário sobre infraestrutura rural, saneamento básico e desenvolvimento em Papanduva de Baixo e Palmital.">
-  <title>Água, terra e futuro — Plano de ação</title>
+  <meta name="theme-color" content="#30243f">
+  <meta name="description" content="Plano comunitário para avaliar a biofossa, também chamada Bacia de Evapotranspiração (BET), em Papanduva de Baixo e Palmital.">
+  <title>Água, terra e futuro — Biofossa (BET)</title>
   <link rel="icon" href="assets/logo-juventudes.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -28,22 +29,21 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-texture" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> PLANO DE AÇÃO · DESENVOLVIMENTO COMUNITÁRIO · Papanduva de Baixo & Palmital</p>
-        <h1 id="hero-title">Juventudes camponesas<br><em>em movimento.</em></h1>
-        <p class="hero-lede">Água, terra e futuro: um plano construído para fortalecer o saneamento, a infraestrutura rural e a vida nas comunidades.</p>
-        <a class="button button-light" href="#plano">Explore o plano <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> DRP · SANEAMENTO ECOLÓGICO · Papanduva de Baixo & Palmital</p>
+        <h1 id="hero-title">Saneamento ecológico<br><em>com raízes no território.</em></h1>
+        <p class="hero-lede">Uma DRP dedicada a avaliar a biofossa, também chamada Bacia de Evapotranspiração (BET), com as comunidades de Papanduva de Baixo e Palmital.</p>
+        <a class="button button-light" href="#plano">Conheça a DRP <span aria-hidden="true">↓</span></a>
         <div class="hero-meta">
           <span><b>01</b> DRP · Plano de ação</span>
           <span><b>02</b> Papanduva de Baixo &amp; Palmital</span>
           <span><b>03</b> Janeiro — Abril 2027</span>
         </div>
       </div>
-      <div class="hero-art" aria-label="Ilustração do território e espaço para fotografia da comunidade">
+      <div class="hero-art" aria-label="Ilustração do território com fotografia de paisagem rural recortada no arco">
         <img class="scene-illustration" src="assets/ilustracao-paisagem.svg" alt="" aria-hidden="true">
-        <!-- Adicione uma imagem no atributo src quando a fotografia estiver disponível. -->
-        <img class="photo-empty" alt="">
+        <img class="photo-empty" src="imagens/imagem%20palmital1.jpeg" alt="Paisagem rural com lavoura e estrada de terra em Palmital">
         <span class="art-tag"><i></i> ILUSTRAÇÃO VETORIAL · TERRITÓRIO</span>
-        <span class="art-caption">Território, cuidado<br>e ação coletiva.</span>
+        <span class="art-caption">Soluções locais<br>para cuidar da água.</span>
         <span class="art-index">FIG. 01 — TERRITÓRIO</span>
       </div>
       <div class="hero-stamp" aria-hidden="true"><span>COMUNIDADE</span><b>+</b><span>FUTURO</span></div>
@@ -51,118 +51,146 @@
 
     <section class="identity" aria-label="Instituições e coletivo">
       <div class="logo-slots">
-        <div class="logo-slot logo-youth"><span class="mini-leaf logo-placeholder"><img class="logo-image" src="assets/logo-juventudes.svg" alt="Marca provisória Juventudes Camponesas"><span aria-hidden="true">✳</span></span><span>Juventudes<br>Camponesas</span><small>MARCA PROVISÓRIA</small></div>
-        <div class="logo-slot"><span class="logo-placeholder"><img class="logo-image" src="assets/logo-itaipu.svg" alt="Marca provisória Itaipu"><span>LOGO</span></span><span>Itaipu</span><small>MARCA PROVISÓRIA</small></div>
-        <div class="logo-slot"><span class="logo-placeholder"><img class="logo-image" src="assets/logo-ifpr.svg" alt="Marca provisória IFPR"><span>LOGO</span></span><span>IFPR</span><small>MARCA PROVISÓRIA</small></div>
-        <div class="logo-slot"><span class="logo-placeholder"><img class="logo-image" src="assets/logo-cederva.svg" alt="Marca provisória CEDerva"><span>LOGO</span></span><span>CEDerva</span><small>MARCA PROVISÓRIA</small></div>
+        <div class="logo-slot logo-youth"><span class="logo-frame"><img class="logo-image" src="logomarcas/Versão Cromática(Horizontal).png" alt="Logotipo Juventudes Camponesas"></span></div>
+        <div class="logo-slot"><span class="logo-frame"><img class="logo-image" src="logomarcas/vertical fundo SEM FUNDO.png" alt="Logotipo Itaipu"></span></div>
+        <div class="logo-slot"><span class="logo-frame"><img class="logo-image" src="logomarcas/logoifpr.webp" alt="Logotipo IFPR"></span></div>
+        <div class="logo-slot"><span class="logo-frame"><img class="logo-image" src="logomarcas/Logo CEDErva PNG.png" alt="Logotipo CEDerva"></span></div>
       </div>
     </section>
 
     <section class="intro section-pad" id="plano">
       <div class="section-kicker"><span>01</span><i></i> CONTEXTO</div>
       <div class="intro-grid">
-        <h2 id="context-title">Cuidar do território começa <em>escutando quem vive nele.</em></h2>
+        <h2 id="context-title">Cuidar da água começa <em>com quem vive no território.</em></h2>
         <div class="intro-copy">
-          <p>Este plano reúne prioridades levantadas para as comunidades de Papanduva de Baixo e Palmital. A proposta articula moradores, poder público e parceiros técnicos para buscar soluções de saneamento e infraestrutura adequadas à realidade rural.</p>
-          <p>O trabalho conecta melhorias no manejo de resíduos, no acesso durante as chuvas e no tratamento de efluentes domésticos. Cada avanço depende do diagnóstico local, da participação comunitária e da construção conjunta das respostas.</p>
-          <a class="text-link" href="#caminho">Ver as etapas do plano <span aria-hidden="true">↗</span></a>
+          <p>Esta DRP tem foco exclusivo na biofossa, também chamada Bacia de Evapotranspiração (BET), uma solução para tratar efluentes domésticos. A avaliação considera a realidade das comunidades de Papanduva de Baixo e Palmital.</p>
+          <p>O diagnóstico vai ouvir os moradores, identificar as condições de cada propriedade e reunir orientação técnica para avaliar a adequação da biofossa (BET). Os próximos passos dependem das características do local e da participação das famílias.</p>
+          <a class="text-link" href="#caminho">Ver as etapas da DRP <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="stats-row">
         <article class="stat"><strong>02</strong><span>comunidades<br>no território</span><b>Papanduva de Baixo<br>e Palmital</b></article>
-        <article class="stat"><strong>05</strong><span>frentes de<br>ação comunitária</span><b>Do diagnóstico<br>ao monitoramento</b></article>
+        <article class="stat"><strong>01</strong><span>solução de<br>saneamento ecológico</span><b>Biofossa (BET)</b></article>
         <article class="stat"><strong>04</strong><span>meses de<br>mobilização prevista</span><b>Jan — Abr<br>de 2027</b></article>
-        <article class="stat stat-note"><span class="note-mark">↗</span><span>O plano acontece<br>com participação</span><b>Comunidade +<br>órgãos públicos</b></article>
+        <article class="stat stat-note"><span class="note-mark">↗</span><span>A DRP acontece<br>com participação</span><b>Famílias +<br>apoio técnico</b></article>
       </div>
     </section>
 
     <section class="challenges section-pad" aria-labelledby="challenges-title">
       <div class="section-kicker"><span>01.1</span><i></i> POR QUE AGIR</div>
       <div class="challenges-grid">
-        <div><h2 id="challenges-title">Problemas conectados pedem <em>respostas em conjunto.</em></h2>
-          <p class="challenge-intro">A transcrição do plano aponta desafios que afetam o bem-estar das famílias e a conservação do território:</p>
+        <div><h2 id="challenges-title">Biofossa (BET) pede <em>avaliação cuidadosa.</em></h2>
+          <p class="challenge-intro">A DRP irá concentrar a escuta e a análise nessa solução para o tratamento de efluentes domésticos:</p>
         </div>
         <div class="challenge-list">
-          <article><span>01</span><div><h3>Esgotamento doméstico</h3><p>Sem sistema de esgoto nas comunidades, muitas famílias dependem de fossas. O plano propõe avaliar alternativas como BET e biofossas.</p></div></article>
-          <article><span>02</span><div><h3>Resíduos sem coleta regular</h3><p>Quando não há coleta acessível, algumas famílias recorrem à queima do lixo. A fumaça polui o ar e pode prejudicar a saúde de moradores de todas as idades.</p></div></article>
-          <article><span>03</span><div><h3>Acesso e drenagem</h3><p>Trechos sujeitos a alagamentos e drenagem insuficiente podem dificultar a circulação, especialmente nos períodos de chuva.</p></div></article>
+          <article><span>01</span><div><h3>Biofossa (Bacia de Evapotranspiração)</h3><p>Avaliar essa solução para tratar efluentes domésticos, considerando as condições de cada propriedade e a orientação técnica necessária.</p></div></article>
+          <article><span>02</span><div><h3>Adequação a cada propriedade</h3><p>Analisar as condições locais com apoio técnico e participação das famílias para definir os próximos passos mais adequados.</p></div></article>
         </div>
       </div>
-      <!-- <p class="source-note"><span>NOTA SOBRE A FONTE</span>A planilha menciona que aproximadamente metade dos domicílios rurais brasileiros usa a queima como principal destinação do lixo e atribui o dado ao IBGE, mas não informa ano ou referência específica. O dado precisa ser conferido antes de uma publicação institucional.</p> -->
     </section>
 
-    <section class="focus-band" aria-label="Áreas de atuação">
+    <section class="focus-band" aria-label="Biofossa e processo de avaliação da DRP">
       <img class="focus-ornament" src="assets/folhagem-erva-mate.svg" alt="" aria-hidden="true">
-      <div class="focus-head"><span>FRENTES PRIORITÁRIAS</span><span>03 EIXOS</span></div>
+      <div class="focus-head"><span>ESCOPO DA DRP</span><span>01 SOLUÇÃO · 01 PROCESSO PARTICIPATIVO</span></div>
       <div class="focus-items">
-        <article><span class="focus-number">01</span><span class="focus-icon" aria-hidden="true">≈</span><h3>Saneamento<br>ecológico</h3><p>Alternativas para o tratamento de efluentes domésticos.</p></article>
-        <article><span class="focus-number">02</span><span class="focus-icon" aria-hidden="true">↗</span><h3>Infraestrutura<br>rural</h3><p>Drenagem, acesso e pontos sujeitos a alagamentos.</p></article>
-        <article><span class="focus-number">03</span><span class="focus-icon" aria-hidden="true">♧</span><h3>Resíduos e<br>meio ambiente</h3><p>Coleta adequada e redução da queima de resíduos.</p></article>
+        <article><span class="focus-number">01</span><span class="focus-icon" aria-hidden="true">≈</span><h3>Biofossa (BET)</h3><p>Avaliação da solução para tratar efluentes domésticos nas propriedades participantes.</p></article>
+        <article><span class="focus-number">02</span><span class="focus-icon" aria-hidden="true">♧</span><h3>Avaliação técnica</h3><p>Análise das condições de cada propriedade e da viabilidade de implantação.</p></article>
+        <article><span class="focus-number">03</span><span class="focus-icon" aria-hidden="true">↗</span><h3>Decisão<br>participativa</h3><p>Escuta comunitária e orientação técnica para definir próximos passos.</p></article>
       </div>
     </section>
 
     <section class="action-section section-pad" id="caminho">
-      <div class="section-kicker"><span>02</span><i></i> CAMINHO DE AÇÃO</div>
+      <div class="section-kicker"><span>02</span><i></i> ETAPAS DA DRP</div>
       <div class="action-heading">
-        <h2>Da escuta à <em>transformação.</em></h2>
-        <p>Um percurso em cinco passos para tirar as prioridades do papel — com acompanhamento comunitário em cada etapa.</p>
+        <h2>Da escuta à <em>solução adequada.</em></h2>
+        <p>Um percurso em cinco etapas para avaliar a biofossa (BET) com participação comunitária e orientação técnica.</p>
       </div>
       <div class="timeline">
         <article class="step">
           <div class="step-side"><span class="step-no">01</span><span class="step-line"></span></div>
-          <div class="step-body"><div class="step-top"><span>LEVANTAR</span><span>DIAGNÓSTICO LOCAL</span></div><h3>Enxergar os desafios do território</h3><p>Mapear a falta de coleta regular de resíduos, os trechos com alagamentos e drenagem insuficiente e as casas com sistemas precários de esgotamento.</p><div class="step-tags"><span>Mapeamento</span><span>Saneamento</span><span>Acesso rural</span></div></div>
+          <div class="step-body"><div class="step-top"><span>ESCUTAR</span><span>DIAGNÓSTICO PARTICIPATIVO</span></div><h3>Conhecer a situação de cada propriedade</h3><p>Conversar com as famílias sobre o manejo atual dos efluentes, as necessidades locais e o interesse em avaliar a biofossa (BET).</p><div class="step-tags"><span>Moradores</span><span>Efluentes</span><span>Diagnóstico</span></div></div>
           <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DO DIAGNÓSTICO</span></div>
         </article>
         <article class="step">
           <div class="step-side"><span class="step-no">02</span><span class="step-line"></span></div>
-          <div class="step-body"><div class="step-top"><span>REUNIR</span><span>MOBILIZAÇÃO COMUNITÁRIA</span></div><h3>Construir apoio e participação</h3><p>Compartilhar o diagnóstico com os moradores, conversar sobre impactos ambientais e de saúde — como a queima de lixo e a contaminação do solo — e combinar prioridades.</p><div class="step-tags"><span>Moradores</span><span>Diálogo</span><span>Participação</span></div></div>
-          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DA MOBILIZAÇÃO</span></div>
+          <div class="step-body"><div class="step-top"><span>INFORMAR</span><span>DIÁLOGO COMUNITÁRIO</span></div><h3>Apresentar a biofossa (BET)</h3><p>Promover conversas acessíveis sobre a solução, esclarecer dúvidas e registrar expectativas, condições e preocupações das famílias.</p><div class="step-tags"><span>Biofossa (BET)</span><span>Participação</span></div></div>
+          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DO DIÁLOGO</span></div>
         </article>
         <article class="step">
           <div class="step-side"><span class="step-no">03</span><span class="step-line"></span></div>
-          <div class="step-body"><div class="step-top"><span>ARTICULAR</span><span>PODER PÚBLICO</span></div><h3>Levar as demandas aos órgãos responsáveis</h3><p>Formalizar pedidos à prefeitura e aos órgãos competentes para melhorar a drenagem e os pontos de alagamento, além de revisar e ampliar rotas de coleta para localidades próximas aos trajetos existentes.</p><div class="step-tags"><span>Prefeitura</span><span>Coleta</span><span>Drenagem</span></div></div>
-          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DA ARTICULAÇÃO</span></div>
+          <div class="step-body"><div class="step-top"><span>AVALIAR</span><span>CONDIÇÕES TÉCNICAS</span></div><h3>Verificar a viabilidade em cada local</h3><p>Buscar orientação de instituições de ensino e parceiros técnicos para analisar as características das propriedades e os requisitos de implantação e manutenção da biofossa (BET).</p><div class="step-tags"><span>Visita técnica</span><span>Propriedades</span><span>Viabilidade</span></div></div>
+          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DA AVALIAÇÃO TÉCNICA</span></div>
         </article>
         <article class="step">
           <div class="step-side"><span class="step-no">04</span><span class="step-line"></span></div>
-          <div class="step-body"><div class="step-top"><span>CAPACITAR</span><span>SANEAMENTO ECOLÓGICO</span></div><h3>Conhecer e viabilizar soluções sustentáveis</h3><p>Buscar entidades técnicas e instituições de ensino para orientar as famílias e avaliar a implantação de Bacias de Evapotranspiração (BET) ou biofossas nas propriedades.</p><div class="step-tags"><span>BET</span><span>Biofossas</span><span>Parcerias técnicas</span></div></div>
-          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DA CAPACITAÇÃO</span></div>
+          <div class="step-body"><div class="step-top"><span>PLANEJAR</span><span>ENCAMINHAMENTO</span></div><h3>Definir os próximos passos com as famílias</h3><p>Organizar as informações do diagnóstico e da avaliação técnica para orientar os próximos passos ou indicar o que ainda precisa ser estudado antes de qualquer implantação.</p><div class="step-tags"><span>Planejamento</span><span>Famílias</span><span>Parcerias técnicas</span></div></div>
+          <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DO PLANEJAMENTO</span></div>
         </article>
         <article class="step step-last">
           <div class="step-side"><span class="step-no">05</span><span class="step-line"></span></div>
-          <div class="step-body"><div class="step-top"><span>ACOMPANHAR</span><span>MONITORAMENTO</span></div><h3>Acompanhar resultados e próximos passos</h3><p>Verificar o andamento das solicitações e observar se as ações contribuem para reduzir a queima de resíduos, melhorar o acesso na chuva e tratar adequadamente os efluentes domésticos.</p><div class="step-tags"><span>Acompanhamento</span><span>Resultados</span><span>Continuidade</span></div></div>
+          <div class="step-body"><div class="step-top"><span>ACOMPANHAR</span><span>CONTINUIDADE</span></div><h3>Registrar decisões e necessidades futuras</h3><p>Acompanhar os encaminhamentos acordados, reunir dúvidas que surjam e identificar necessidades de capacitação, apoio técnico e recursos para as próximas fases.</p><div class="step-tags"><span>Acompanhamento</span><span>Capacitação</span><span>Continuidade</span></div></div>
           <div class="step-image"><img alt=""><span>ESPAÇO PARA IMAGEM<br>DO ACOMPANHAMENTO</span></div>
         </article>
       </div>
-      <p class="cost-note"><span aria-hidden="true">＋</span><span><b>Previsão de custos</b> — O valor será definido durante a realização das ações, conforme as necessidades e parcerias identificadas.</span></p>
+      <p class="cost-note"><span aria-hidden="true">＋</span><span><b>Previsão de custos</b> — Os custos de estudo, capacitação e eventual implantação serão estimados após o diagnóstico e a avaliação técnica de cada propriedade.</span></p>
     </section>
 
-    <section class="territory" id="territorio">
-      <div class="territory-photo"><img class="territory-art" src="assets/ilustracao-paisagem.svg" alt="" aria-hidden="true"><img class="photo-empty" alt=""><span class="image-hint">ILUSTRAÇÃO VETORIAL<br>· ESPAÇO PARA FOTO ·</span><span class="territory-index">FIG. 02 — PAISAGEM LOCAL</span></div>
+    <section class="territory" id="territorio" aria-labelledby="territory-title">
+      <div class="territory-map-panel">
+        <div class="map-heading"><span class="map-eyebrow">PAPANDUVA DE BAIXO · PALMITAL</span><span>MAPA INTERATIVO</span></div>
+        <div class="territory-map-shell">
+          <div id="territory-map" class="territory-map" role="region" aria-label="Mapa interativo com as áreas ilustrativas de Papanduva de Baixo e Palmital" aria-describedby="map-disclaimer"></div>
+          <p id="map-status" class="map-status" role="status" aria-live="polite">Carregando o mapa…</p>
+          <div class="territory-legend" aria-label="Legenda do mapa">
+            <span><i class="legend-swatch legend-swatch--papanduva"></i>Papanduva de Baixo</span>
+            <span><i class="legend-swatch legend-swatch--palmital"></i>Palmital</span>
+          </div>
+        </div>
+        <p id="map-disclaimer" class="map-disclaimer">Áreas territoriais ilustrativas e aproximadas, criadas para visualização. Não representam limites oficiais.</p>
+      </div>
       <div class="territory-copy">
         <div class="section-kicker section-kicker-light"><span>03</span><i></i> ONDE A AÇÃO ACONTECE</div>
-        <h2>Um plano com <em>raiz no território.</em></h2>
-        <p>As ações estão previstas para Papanduva de Baixo e Palmital. O conhecimento de quem mora nessas comunidades é essencial para identificar os pontos críticos e construir soluções que façam sentido no cotidiano local.</p>
-        <div class="territory-facts"><span>LOCALIDADES</span><b>Papanduva de Baixo<br>e Palmital</b><span>PERÍODO PREVISTO</span><b>Janeiro a abril de 2027</b></div>
-        <div class="territory-coord"><span class="coord-icon" aria-hidden="true">⌖</span> Comunidade e órgãos públicos</div>
+        <h2 id="territory-title">Duas comunidades,<br><em>um território vivo.</em></h2>
+        <p>Explore as referências de Papanduva de Baixo e Palmital, em Prudentópolis (PR). Selecione uma comunidade para aproximar o mapa e consultar as informações disponíveis.</p>
+        <div class="territory-choices" aria-label="Selecionar comunidade">
+          <button class="territory-choice" type="button" data-territory="papanduva" aria-pressed="true"><i class="legend-swatch legend-swatch--papanduva"></i><span><b>Papanduva de Baixo</b><small>Área ilustrativa aproximada</small></span><span aria-hidden="true">↗</span></button>
+          <button class="territory-choice" type="button" data-territory="palmital" aria-pressed="false"><i class="legend-swatch legend-swatch--palmital"></i><span><b>Palmital</b><small>Área ilustrativa aproximada</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="community-detail" aria-live="polite">
+          <h3 id="community-name">Papanduva de Baixo</h3>
+          <p id="community-description">Localidade participante da DRP. A área destacada é apenas uma referência visual aproximada.</p>
+          <a id="community-route" class="route-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=-25.2753%2C-50.8699" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="location-tools">
+          <button id="locate-me" class="location-button" type="button"><span aria-hidden="true">⌖</span> Minha localização</button>
+          <p id="location-status" class="location-status" role="status" aria-live="polite">Sua localização só será solicitada quando você acionar este botão.</p>
+          <div id="distance-panel" class="distance-panel" hidden>
+            <strong>Distâncias aproximadas em linha reta</strong>
+            <dl><div><dt>Papanduva de Baixo</dt><dd id="distance-papanduva">—</dd></div><div><dt>Palmital</dt><dd id="distance-palmital">—</dd></div></dl>
+            <small>As distâncias não correspondem ao trajeto por estrada.</small>
+          </div>
+        </div>
+        <div class="territory-facts"><span>LOCALIDADES</span><b>Papanduva de Baixo e Palmital</b><span>PERÍODO PREVISTO</span><b>Janeiro a abril de 2027</b></div>
+        <p class="map-issue-link"><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar um problema no mapa <span aria-hidden="true">↗</span></a></p>
       </div>
-      <div class="map-doodle" aria-hidden="true"><svg viewBox="0 0 260 260" fill="none"><path d="M131 13c-40 0-72 31-72 70 0 51 72 163 72 163s72-112 72-163c0-39-32-70-72-70Z" stroke="currentColor" stroke-width="1.5"/><circle cx="131" cy="83" r="25" stroke="currentColor" stroke-width="1.5"/><path d="M14 217c37-18 49-20 79-14m65-6c30-4 57 2 89 20M39 250c36-10 59-14 85-12m38-2c31 1 54 5 77 14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 7"/></svg></div>
     </section>
 
     <section class="closing section-pad">
       <img class="closing-ornament" src="assets/ornamento-agua.svg" alt="" aria-hidden="true">
       <span class="closing-star" aria-hidden="true">✳</span>
       <p class="eyebrow">ÁGUA, TERRA E FUTURO</p>
-      <h2>O território floresce<br>quando <em>a comunidade age.</em></h2>
-      <p>Juventudes camponesas em movimento por comunidades mais cuidadas, saudáveis e sustentáveis.</p>
+      <h2>O cuidado com a água começa<br>quando <em>a comunidade participa.</em></h2>
+      <p>Juventudes camponesas em movimento por soluções locais de saneamento ecológico, com avaliação da biofossa (BET).</p>
       <a class="button button-dark" href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
     </section>
   </main>
 
   <footer class="footer">
     <a class="brand brand-footer" href="#inicio"><span class="brand-mark" aria-hidden="true">AT<span>+</span></span><span class="brand-name">Água, terra <i>&amp;</i> futuro</span></a>
-    <p>PLANO DE AÇÃO COMUNITÁRIO · 2027</p>
+    <p>DRP · BIOFOSSA (BET) · 2027</p>
     <div class="footer-downloads"><a href="dados/plano-de-acao.csv" download>Plano de ação CSV <span aria-hidden="true">↓</span></a><a href="dados/logos.csv" download>Logos CSV <span aria-hidden="true">↓</span></a><a href="dados/espacos-visuais.csv" download>Imagens CSV <span aria-hidden="true">↓</span></a></div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script src="mapa.js" defer></script>
 </body>
 </html>
