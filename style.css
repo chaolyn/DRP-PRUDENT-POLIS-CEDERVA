@@ -2837,6 +2837,9 @@ body {
   }
 }
 @media(max-width:640px) {
+  .identity {
+    padding:18px clamp(16px, 5vw, 24px);
+  }
   .stats-row {
     grid-template-columns:repeat(2, minmax(0, 1fr));
   }
@@ -2849,4 +2852,33 @@ body {
     min-width:0;
     overflow-wrap:anywhere;
   }
+  .logo-slots {
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    justify-items:center;
+    align-items:center;
+    gap:clamp(12px, 4vw, 20px);
+  }
+  .logo-slot {
+    display:grid;
+    place-items:center;
+    box-sizing:border-box;
+    width:100%;
+    min-height:76px;
+    padding:5px 2px;
+  }
+  .logo-frame {
+    box-sizing:border-box;
+    width:min(100%, 156px);
+    height:64px;
+    flex:none;
+  }
+  .logo-image {
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+  }
+}
+.territory-map.is-measuring {
+  touch-action:none;
+  cursor:crosshair;
 }

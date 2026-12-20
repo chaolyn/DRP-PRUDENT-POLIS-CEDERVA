@@ -18,6 +18,8 @@ frame.addEventListener('load', async () => {
   try {
     const win = frame.contentWindow;
     const doc = frame.contentDocument;
+    frame.style.width = '390px';
+    await wait(200);
     for (let attempt = 0; attempt < 100 && doc.querySelectorAll('.territory-marker').length < 2; attempt++) await wait(100);
     assert(win.L && doc.querySelectorAll('.territory-marker').length === 2, 'Leaflet e dois marcadores carregados');
     assert(doc.querySelector('.leaflet-control-scale') && doc.querySelector('.leaflet-control-scale-line'), 'Escala métrica dinâmica do Leaflet visível');
@@ -55,21 +57,52 @@ frame.addEventListener('load', async () => {
     measureButton.click();
     assert(measureButton.getAttribute('aria-pressed') === 'true', 'Modo de medição ativado');
     const map = win.L.DomUtil.get('territory-map');
-    assert(map.classList.contains('is-measuring') && win.getComputedStyle(doc.querySelector('#territory-map path.leaflet-interactive')).pointerEvents === 'none', 'Polígonos e marcadores liberam cliques para medir');
-    const dispatchMapClick = (x, y) => map.dispatchEvent(new win.MouseEvent('click', { bubbles:true, cancelable:true, view:win, button:0, clientX:x, clientY:y }));
     const box = map.getBoundingClientRect();
+    assert(map.classList.contains('is-measuring') && win.getComputedStyle(doc.querySelector('#territory-map path.leaflet-interactive')).pointerEvents === 'none', 'Polígonos e marcadores liberam cliques para medir');
+    assert(win.getComputedStyle(map).touchAction === 'none', 'Leaflet controla os gestos no modo de medição');
+    const dispatchMapClick = (x, y) => map.dispatchEvent(new win.MouseEvent('click', { bubbles:true, cancelable:true, view:win, button:0, clientX:x, clientY:y }));
     dispatchMapClick(box.left + box.width * .42, box.top + box.height * .44);
     dispatchMapClick(box.left + box.width * .57, box.top + box.height * .56);
     assert(doc.querySelectorAll('#measurement-segments li').length === 1, 'Medição atualiza o trecho após dois pontos');
     assert(doc.getElementById('measurement-total').textContent !== '0 m', 'Distância total calculada geodesicamente');
     dispatchMapClick(box.left + box.width * .62, box.top + box.height * .48);
     assert(doc.querySelectorAll('#measurement-segments li').length === 2, 'Novo ponto adiciona segundo segmento');
+    map.dispatchEvent(new win.MouseEvent('mousedown', { bubbles:true, cancelable:true, button:0, clientX:box.left + box.width / 2, clientY:box.top + box.height / 2 }));
+    doc.dispatchEvent(new win.MouseEvent('mousemove', { bubbles:true, cancelable:true, buttons:1, clientX:box.left + box.width / 2 + 30, clientY:box.top + box.height / 2 + 15 }));
+    doc.dispatchEvent(new win.MouseEvent('mouseup', { bubbles:true, cancelable:true, button:0, clientX:box.left + box.width / 2 + 30, clientY:box.top + box.height / 2 + 15 }));
+    assert(doc.querySelectorAll('#measurement-segments li').length === 2, 'Arrastar o mapa não cria pontos de medição');
+    if (win.L.Browser.touch && win.Touch && win.TouchEvent) {
+      const centerX = box.left + box.width / 2;
+      const centerY = box.top + box.height / 2;
+      const touch = (identifier, clientX, clientY) => new win.Touch({ identifier, target:map, clientX, clientY });
+      const pair = [touch(1, centerX - 24, centerY), touch(2, centerX + 24, centerY)];
+      const spread = [touch(1, centerX - 54, centerY), touch(2, centerX + 54, centerY)];
+      const scaleBeforePinch = doc.querySelector('.leaflet-control-scale-line').textContent;
+      map.dispatchEvent(new win.TouchEvent('touchstart', { bubbles:true, cancelable:true, touches:pair, targetTouches:pair, changedTouches:pair }));
+      map.dispatchEvent(new win.TouchEvent('touchmove', { bubbles:true, cancelable:true, touches:spread, targetTouches:spread, changedTouches:spread }));
+      doc.dispatchEvent(new win.TouchEvent('touchend', { bubbles:true, cancelable:true, touches:[], targetTouches:[], changedTouches:spread }));
+      await wait(350);
+      assert(doc.querySelector('.leaflet-control-scale-line').textContent !== scaleBeforePinch && doc.querySelectorAll('#measurement-segments li').length === 2, 'Pinça altera o zoom sem adicionar pontos');
+    }
     doc.getElementById('measure-finish').click();
     assert(measureButton.getAttribute('aria-pressed') === 'false' && !doc.getElementById('measurement-panel').hidden, 'Finalização encerra a captura e preserva a medição');
     doc.getElementById('measure-clear').click();
     assert(doc.querySelectorAll('#measurement-segments li').length === 0 && doc.getElementById('measurement-total').textContent === '0 m', 'Limpeza reinicia a medição');
     doc.getElementById('measure-exit').click();
-    assert(doc.getElementById('measurement-panel').hidden && !map.classList.contains('is-measuring'), 'Saída fecha e limpa o modo de medição');
+    assert(doc.getElementById('measurement-panel').hidden && !map.classList.contains('is-measuring'), 'Saída fecha a medição e restaura a navegação');
+    if (win.L.Browser.touch && win.Touch && win.TouchEvent) {
+      const centerX = map.getBoundingClientRect().left + map.clientWidth / 2;
+      const centerY = map.getBoundingClientRect().top + map.clientHeight / 2;
+      const touch = (identifier, clientX, clientY) => new win.Touch({ identifier, target:map, clientX, clientY });
+      const pair = [touch(3, centerX - 24, centerY), touch(4, centerX + 24, centerY)];
+      const spread = [touch(3, centerX - 54, centerY), touch(4, centerX + 54, centerY)];
+      const scaleBeforeNormalPinch = doc.querySelector('.leaflet-control-scale-line').textContent;
+      map.dispatchEvent(new win.TouchEvent('touchstart', { bubbles:true, cancelable:true, touches:pair, targetTouches:pair, changedTouches:pair }));
+      map.dispatchEvent(new win.TouchEvent('touchmove', { bubbles:true, cancelable:true, touches:spread, targetTouches:spread, changedTouches:spread }));
+      doc.dispatchEvent(new win.TouchEvent('touchend', { bubbles:true, cancelable:true, touches:[], targetTouches:[], changedTouches:spread }));
+      await wait(350);
+      assert(doc.querySelector('.leaflet-control-scale-line').textContent !== scaleBeforeNormalPinch, 'Pinça continua ajustando o zoom fora da medição');
+    }
     doc.querySelector('.nav-toggle').click();
     assert(doc.querySelector('.nav-toggle').getAttribute('aria-expanded') === 'true' && doc.getElementById('primary-navigation').classList.contains('is-open'), 'Menu mobile abre');
     doc.querySelector('#primary-navigation a').click();
@@ -82,6 +115,12 @@ frame.addEventListener('load', async () => {
       const overflowing = [...doc.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1).slice(0, 8).map((element) => `${element.tagName}.${typeof element.className === 'string' ? element.className.replace(/\s+/g, '.') : ''}:${Math.round(element.getBoundingClientRect().right)}`).join(',');
       assert(doc.documentElement.scrollWidth <= width && doc.getElementById('territory-map').getBoundingClientRect().width > Math.min(300, width - 80), `Layout sem rolagem horizontal em ${width}px (${doc.documentElement.scrollWidth}px; ${overflowing})`);
       assert(doc.querySelector('.leaflet-control-scale').getBoundingClientRect().width > 0, `Escala presente em ${width}px`);
+      const identity = doc.querySelector('.identity').getBoundingClientRect();
+      const logoFrames = [...doc.querySelectorAll('.logo-frame')].map((element) => element.getBoundingClientRect());
+      const separated = logoFrames.every((a, index) => logoFrames.slice(index + 1).every((b) => a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1));
+      assert(logoFrames.every((frame) => frame.left >= identity.left - 1 && frame.right <= identity.right + 1 && frame.width > 0 && frame.height > 0) && separated, `Logos alinhadas, sem cortes ou sobreposição em ${width}px`);
+      assert([...doc.querySelectorAll('.logo-image')].every((logo) => win.getComputedStyle(logo).objectFit === 'contain'), `Proporções das logos preservadas em ${width}px`);
+      assert([...doc.querySelectorAll('.topbar .brand, .footer .brand')].every((brand) => brand.getBoundingClientRect().left >= 0 && brand.getBoundingClientRect().right <= doc.documentElement.clientWidth + 1), `Marcas do cabeçalho e rodapé dentro da tela em ${width}px`);
     }
     assert(checks.every((check) => check.startsWith('PASS')), 'Todos os testes concluídos');
   } catch (error) {

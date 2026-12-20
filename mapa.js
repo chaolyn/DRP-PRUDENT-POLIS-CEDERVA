@@ -36,6 +36,8 @@
   const map = L.map(mapElement, {
     zoomControl: true,
     scrollWheelZoom: true,
+    touchZoom: true,
+    dragging: true,
     zoomSnap: 0.5,
     minZoom: 4,
     maxZoom: 18
@@ -154,6 +156,8 @@
     updateMeasurementDisplay();
   }
 
+  // Leaflet normaliza o toque simples e o clique em `click`; não some `touchend`,
+  // pois isso contaria cada toque duas vezes nos navegadores que sintetizam click.
   map.on('click', (event) => {
     if (!measuring) return;
     const point = event.latlng;
