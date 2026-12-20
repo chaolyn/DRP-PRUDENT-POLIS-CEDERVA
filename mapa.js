@@ -7,6 +7,7 @@
   const distancePanel = document.getElementById('distance-panel');
   const routeLink = document.getElementById('community-route');
   const measureToggle = document.getElementById('measure-toggle');
+  const mapOverview = document.getElementById('map-overview');
   const measurementPanel = document.getElementById('measurement-panel');
   const measurementStatus = document.getElementById('measurement-status');
   const measurementSegments = document.getElementById('measurement-segments');
@@ -57,6 +58,7 @@
   let measuring = false;
   let measurementPoints = [];
   let measurementLine = null;
+  let overviewBounds = null;
   let measurementMarkers = L.layerGroup().addTo(map);
 
   tileLayer.once('tileload', () => {
@@ -106,6 +108,22 @@
       map.fitBounds(areaLayers.get(id).getBounds(), { padding: [36, 36], maxZoom: 14 });
     }
   }
+
+  function fitOverview() {
+    if (!overviewBounds || !mapElement.clientWidth || !mapElement.clientHeight) return;
+    const bounds = L.featureGroup([...areaLayers.values(), ...markerLayers.values()]).getBounds();
+    const zoom = map.getBoundsZoom(bounds, false, L.point(24, 24));
+    map.setView(bounds.getCenter(), zoom, { animate: false });
+  }
+
+  function showOverview() {
+    if (!overviewBounds || !mapElement.clientWidth || !mapElement.clientHeight) return;
+    map.stop();
+    map.invalidateSize({ pan: false });
+    fitOverview();
+  }
+
+  mapOverview.addEventListener('click', showOverview);
 
   function formatDistance(km) {
     const value = new Intl.NumberFormat('pt-BR', {
@@ -326,8 +344,9 @@
         markerLayers.set(id, marker);
       });
 
-      const fullBounds = L.featureGroup([...areaLayers.values()]).getBounds();
-      map.fitBounds(fullBounds, { padding: [32, 32], maxZoom: 10 });
+      overviewBounds = L.featureGroup([...areaLayers.values(), ...markerLayers.values()]).getBounds();
+      map.invalidateSize({ pan: false });
+      fitOverview();
       updateSelection(selectedCommunityId);
       window.requestAnimationFrame(() => map.invalidateSize());
     })
@@ -336,5 +355,10 @@
       if (mapStatus) mapStatus.textContent = 'Não foi possível carregar as áreas do mapa. Verifique sua conexão e tente novamente.';
     });
 
-  window.addEventListener('resize', () => map.invalidateSize());
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+  });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(mapElement);
+  }
 })();

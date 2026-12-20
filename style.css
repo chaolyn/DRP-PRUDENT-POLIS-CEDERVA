@@ -2605,6 +2605,7 @@ body {
   font-family:var(--sans);
 }
 .measurement-tools button {
+  width:100%;
   min-height:42px;
   border:1px solid #d7c7d9;
   border-radius:5px;
@@ -2614,6 +2615,11 @@ body {
   font:600 13px/1.2 var(--sans);
   cursor:pointer;
   box-shadow:0 2px 8px rgba(33,24,43,.16);
+}
+.measurement-tools>#map-overview {
+  margin-bottom:7px;
+  border-color:#b9a5c7;
+  background:#f4eff7;
 }
 .measurement-tools button:hover,
 .measurement-tools button[aria-pressed="true"] {
@@ -2769,8 +2775,11 @@ body {
     right:14px;
     width:min(230px, calc(100% - 72px));
   }
-  .measurement-tools>button {
+.measurement-tools>button {
     min-height:44px;
+  }
+  .measurement-tools>#map-overview {
+    margin-bottom:6px;
   }
   .measurement-actions button {
     min-height:42px;
