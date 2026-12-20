@@ -132,7 +132,7 @@ frame.addEventListener('load', async () => {
       await wait(250);
       overviewButton.click();
       await wait(150);
-      assert(markersInsideMap(), `Visão geral enquadra as duas comunidades em ${width}px (${[...doc.querySelectorAll('.territory-marker')].map((marker) => { const b = marker.getBoundingClientRect(); return `${Math.round(b.left)},${Math.round(b.top)}`; }).join(';')} dentro ${JSON.stringify((({left,top,right,bottom}) => ({left:Math.round(left),top:Math.round(top),right:Math.round(right),bottom:Math.round(bottom)}))(doc.getElementById('territory-map').getBoundingClientRect()))})`);
+      assert(markersInsideMap(), `Visão geral enquadra as duas comunidades em ${width}px`);
       const overflowing = [...doc.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1).slice(0, 8).map((element) => `${element.tagName}.${typeof element.className === 'string' ? element.className.replace(/\s+/g, '.') : ''}:${Math.round(element.getBoundingClientRect().right)}`).join(',');
       assert(doc.documentElement.scrollWidth <= width && doc.getElementById('territory-map').getBoundingClientRect().width > Math.min(300, width - 80), `Layout sem rolagem horizontal em ${width}px (${doc.documentElement.scrollWidth}px; ${overflowing})`);
       assert(doc.querySelector('.leaflet-control-scale').getBoundingClientRect().width > 0, `Escala presente em ${width}px`);

@@ -105,15 +105,13 @@
     });
 
     if (zoomToArea && areaLayers.has(id)) {
-      map.fitBounds(areaLayers.get(id).getBounds(), { padding: [36, 36], maxZoom: 14 });
+      map.fitBounds(areaLayers.get(id).getBounds(), { padding: [36, 36], maxZoom: 14, animate: false });
     }
   }
 
   function fitOverview() {
     if (!overviewBounds || !mapElement.clientWidth || !mapElement.clientHeight) return;
-    const bounds = L.featureGroup([...areaLayers.values(), ...markerLayers.values()]).getBounds();
-    const zoom = map.getBoundsZoom(bounds, false, L.point(24, 24));
-    map.setView(bounds.getCenter(), zoom, { animate: false });
+    map.fitBounds(overviewBounds, { padding: [36, 36], maxZoom: 12, animate: false });
   }
 
   function showOverview() {
